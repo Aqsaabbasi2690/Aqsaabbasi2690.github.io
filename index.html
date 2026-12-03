@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aqsa Ashfaq Abbasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aqsa Ashfaq Abbasi — Natural Language Processing and LLM fine-tuning researcher. Publications, research projects, teaching and mentoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a linguist's annotated manuscript — single reading column with a left margin of glosses (dates, statuses), interlinear-gloss hero. */
+:root{
+  --paper:#F4F5F1;
+  --sheet:#FBFBF8;
+  --ink:#1C2230;
+  --muted:#5D6472;
+  --rule:#D9DCD3;
+  --pen:#2E4BB8;        /* annotation-pen blue */
+  --mark:#F1DB8A;       /* highlighter */
+  --mark-ink:#1C2230;
+  --ok:#2F7A4F;
+  --wait:#9A6A12;
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --step-0:1rem; --step-1:1.2rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.8rem,8vw,5.2rem);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12151B;--sheet:#181C24;--ink:#E7E9EE;--muted:#9CA3B0;--rule:#2A303B;
+  --pen:#93A8FF;--mark:#5E5121;--mark-ink:#F4EDD0;--ok:#6CC596;--wait:#E0B35A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#12151B;--sheet:#181C24;--ink:#E7E9EE;--muted:#9CA3B0;--rule:#2A303B;
+  --pen:#93A8FF;--mark:#5E5121;--mark-ink:#F4EDD0;--ok:#6CC596;--wait:#E0B35A;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--step-0);line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--pen);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px;border-radius:2px}
+.wrap{max-width:62rem;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 .1em}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+nav.top .wrap{display:flex;align-items:center;gap:1rem;padding:.7rem max(16px,env(safe-area-inset-left,0px));overflow-x:auto}
+nav.top .mono-mark{font-family:var(--f-display);font-style:italic;font-size:1.25rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav.top a.l{font-size:.85rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.top a.l:hover{color:var(--pen)}
+#themeBtn{font:500 .8rem var(--f-mono);background:none;border:1px solid var(--rule);color:var(--muted);border-radius:99px;padding:.25rem .7rem;cursor:pointer;white-space:nowrap}
+@media (max-width:640px){nav.top a.l.opt{display:none}}
+
+/* hero */
+.hero{padding-block:4.5rem 3rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.hero-text{min-width:0;grid-row:1;grid-column:1}
+.portrait{grid-row:1;grid-column:2;margin:0;padding-top:2.2rem}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px;
+  box-shadow:0 0 0 1px var(--rule),12px 12px 0 -1px var(--sheet),12px 12px 0 0 var(--rule)}
+.portrait figcaption{font:400 .75rem var(--f-mono);color:var(--muted);margin-top:1.1rem}
+.hero .gloss .w{font-size:clamp(2.4rem,4.6vw,3.7rem)}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{grid-column:1;padding-top:0;max-width:11rem}
+  .hero-text{grid-row:2}
+}
+.status{display:inline-flex;align-items:center;gap:.55rem;font:500 .78rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.status .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.gloss{margin-top:1.6rem;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:clamp(1rem,3vw,2.2rem);row-gap:.2rem}
+.gloss .w{font-family:var(--f-display);font-size:var(--step-4);line-height:1;letter-spacing:-.02em}
+.gloss .w.arrow{color:var(--pen);font-style:italic}
+.gloss .g{font:400 .82rem var(--f-mono);color:var(--muted);padding-left:.2rem}
+.gloss .g b{color:var(--pen);font-weight:500}
+@media (max-width:640px){
+  .gloss{grid-template-columns:1fr;row-gap:.1rem}
+  .gloss .w{font-size:clamp(2.3rem,11vw,3rem)}
+  .gloss>:nth-child(1){grid-row:1}.gloss>:nth-child(4){grid-row:2}
+  .gloss>:nth-child(2){grid-row:3}.gloss>:nth-child(5){grid-row:4}
+  .gloss>:nth-child(3){grid-row:5}.gloss>:nth-child(6){grid-row:6}
+}
+.translation{margin-top:1.6rem;font-family:var(--f-display);font-style:italic;font-size:var(--step-2);max-width:44rem;line-height:1.35}
+.translation::before{content:"‘";color:var(--pen)} .translation::after{content:"’";color:var(--pen)}
+.lede{margin-top:1.2rem;max-width:40rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:500 .9rem var(--f-body);padding:.65rem 1.1rem;border-radius:6px;text-decoration:none;border:1px solid var(--rule);color:var(--ink);background:var(--sheet);cursor:pointer}
+.btn.primary{background:var(--pen);border-color:var(--pen);color:var(--paper)}
+.btn:hover{border-color:var(--pen)}
+
+/* numbers */
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:3rem}
+.fig{padding:1.2rem 1rem 1.2rem 0}
+.fig + .fig{padding-left:1rem;border-left:1px solid var(--rule)}
+.fig .n{font-family:var(--f-display);font-size:var(--step-3);line-height:1;font-variant-numeric:tabular-nums}
+.fig .t{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.4}
+@media (max-width:640px){.figures{grid-template-columns:1fr 1fr}.fig{padding:1rem .8rem!important;border-left:none!important}.fig:nth-child(even){border-left:1px solid var(--rule)!important}.fig:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* sections with margin glosses */
+section.s{padding-block:4rem 1rem}
+.s-head{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;align-items:baseline;margin-bottom:2rem}
+.s-head .sec{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pen)}
+.s-head h2{font-size:var(--step-3)}
+.row{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding-block:1.4rem;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .margin{font:400 .8rem var(--f-mono);color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
+.row .body{min-width:0;max-width:44rem}
+.row h3{font-size:var(--step-1);font-weight:500;line-height:1.3}
+.row .org{color:var(--muted);font-size:.92rem;margin-top:.15rem}
+.row ul{margin:.6rem 0 0;padding-left:1.1rem}
+.row li{margin-top:.3rem}
+.row li::marker{color:var(--pen)}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.6rem;font:400 .82rem var(--f-mono)}
+@media (max-width:640px){.s-head,.row{grid-template-columns:1fr;gap:.4rem}}
+
+.chip{display:inline-block;font:500 .7rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:.15rem .5rem;border-radius:3px;border:1px solid currentColor;margin-top:.35rem}
+.chip.review{color:var(--wait)} .chip.sub{color:var(--pen)} .chip.first{color:var(--ok)}
+
+/* statement */
+.statement{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem}
+.statement .body{max-width:40rem;display:grid;gap:1rem;font-size:1.05rem}
+.statement .body p:first-child{font-family:var(--f-display);font-size:var(--step-2);line-height:1.35}
+@media (max-width:640px){.statement{grid-template-columns:1fr}}
+
+/* interests */
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.interest{background:var(--sheet);padding:1.3rem}
+.interest .k{font:500 .72rem var(--f-mono);color:var(--pen);letter-spacing:.06em;text-transform:uppercase}
+.interest h3{font-size:1.2rem;margin-top:.4rem}
+.interest p{color:var(--muted);font-size:.92rem;margin-top:.5rem;line-height:1.55}
+
+/* projects */
+.result{display:inline-flex;align-items:baseline;gap:.5rem;margin-top:.7rem;padding:.35rem .7rem;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;font-size:.88rem}
+.result .v{font:500 .95rem var(--f-mono);color:var(--pen);font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.tag{font:400 .74rem var(--f-mono);color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:.1rem .45rem}
+
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem}
+.fit div{border-top:2px solid var(--pen);padding-top:1rem}
+.fit h3{font-size:1.25rem}
+.fit p{color:var(--muted);font-size:.93rem;margin-top:.5rem}
+
+/* skills */
+.skills{display:grid;gap:1.1rem}
+.skills .grp{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem}
+.skills .lbl{font:500 .78rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:.25rem}
+.skills .items{display:flex;flex-wrap:wrap;gap:.4rem}
+.skills .items span{background:var(--sheet);border:1px solid var(--rule);padding:.25rem .65rem;border-radius:4px;font-size:.9rem}
+@media (max-width:640px){.skills .grp{grid-template-columns:1fr;gap:.4rem}}
+
+/* contact */
+.contact{margin-top:4rem;padding-block:3.5rem;border-top:1px solid var(--rule)}
+.contact h2{font-size:var(--step-3);max-width:36rem}
+.contact p{color:var(--muted);margin-top:.8rem;max-width:38rem}
+.email-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1.5rem}
+.email{font:500 clamp(1rem,3.4vw,1.4rem) var(--f-mono);user-select:all;word-break:break-all}
+#copyMsg{font:400 .8rem var(--f-mono);color:var(--ok)}
+footer{padding-block:2rem 3rem;color:var(--muted);font-size:.8rem;font-family:var(--f-mono);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* load moment */
+@keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+.gloss .w,.gloss .g{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.gloss>*:nth-child(2),.gloss>*:nth-child(5){animation-delay:.12s}
+.gloss>*:nth-child(3),.gloss>*:nth-child(6){animation-delay:.24s}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="mono-mark" href="#top">Aqsa Ashfaq Abbasi</a>
+    <a class="l" href="#research">Research</a>
+    <a class="l" href="#projects">Projects</a>
+    <a class="l opt" href="#teaching">Teaching</a>
+    <a class="l opt" href="#awards">Awards</a>
+    <a class="l" href="#contact">Contact</a>
+    <button id="themeBtn" type="button" aria-label="Toggle colour theme">◐ theme</button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+   <div class="hero-grid">
+    <figure class="portrait">
+      <img src="assets/aqsa-abbasi.jpg" width="720" height="900" alt="Portrait of Aqsa Ashfaq Abbasi">
+      <figcaption>Fig. 1 · Aqsa Ashfaq Abbasi, Lahore</figcaption>
+    </figure>
+    <div class="hero-text">
+    <span class="status"><span class="dot" aria-hidden="true"></span>Seeking funded MS / PhD positions · Natural Language Processing &amp; LLM fine-tuning</span>
+
+    <div class="gloss" aria-label="Literature, then linguistics, then language models">
+      <span class="w">Literature</span><span class="w arrow">→</span><span class="w">Language models</span>
+      <span class="g">BS-<b>ENG.LIT</b> · Punjab</span><span class="g">self-<b>study</b></span><span class="g"><b>NLP</b>-research · 2026</span>
+    </div>
+
+    <p class="translation">I study how machines read, after years of studying how people write.</p>
+    <p class="lede">I'm <strong>Aqsa Ashfaq Abbasi</strong>, a Natural Language Processing and LLM fine-tuning researcher from Lahore, Pakistan. I studied English and linguistics, taught myself machine learning, and now do supervised research at the Center of AI, Prince Mohammad Bin Fahd University. I have <mark>two journal papers submitted</mark>, reproduced three EMNLP-era papers end to end, and was selected as a Section Leader for Stanford's Code in Place.</p>
+
+    <div class="cta">
+      <a class="btn primary" href="assets/Aqsa-Abbasi-CV.pdf" target="_blank" rel="noopener">View CV (PDF) ↗</a>
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" href="https://github.com/Aqsaabbasi2690" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/aqsa-abbasi-441444372/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    </div>
+   </div>
+
+    <div class="figures" role="list">
+      <div class="fig" role="listitem"><div class="n">2</div><div class="t">journal papers submitted (one as first author)</div></div>
+      <div class="fig" role="listitem"><div class="n">307</div><div class="t">training runs in one reproduction study</div></div>
+      <div class="fig" role="listitem"><div class="n">21</div><div class="t">languages evaluated in multilingual ABSA</div></div>
+      <div class="fig" role="listitem"><div class="n">~2,000</div><div class="t">applicants for the Stanford section-leader pool</div></div>
+      <div class="fig" role="listitem"><div class="n">22</div><div class="t">Python sessions taught to beginners</div></div>
+    </div>
+  </header>
+
+  <!-- STATEMENT -->
+  <section class="s" id="about">
+    <div class="s-head"><span class="sec">§ About</span><h2>Why language, why machines</h2></div>
+    <div class="statement">
+      <div class="row" style="border:none;padding:0;display:block"><span class="mono" style="font-size:.8rem;color:var(--muted)">Research statement<br>(short)</span></div>
+      <div class="body">
+        <p>Linguistics taught me that meaning lives in structure. Machine learning gave me a way to test that claim at scale.</p>
+        <p>My path into AI was unusual. After a degree in English literature and linguistics at the University of the Punjab, I worked through mathematics, programming, machine learning and deep learning on my own, publishing my practice work openly on GitHub. That foundation led to supervised research at the Center of AI, Prince Mohammad Bin Fahd University, under Dr. Muhammad Attique Khan.</p>
+        <p>I care about <strong>whether results hold up</strong>. Much of my work is careful reproduction: re-running published models, checking them with statistical tests, finding where they break, and proposing fixes. In one study I found a padding bug in a pooling layer; in another, a decoding change raised zero-shot F1 on 17 unseen languages by more than 12 points.</p>
+        <p>As a native Urdu speaker, I want to build language technology that works for the many languages current models still treat as an afterthought. Graduate study would let me turn that goal into a sustained research program.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section class="s" id="interests">
+    <div class="s-head"><span class="sec">§ Interests</span><h2>Research directions</h2></div>
+    <div class="interests">
+      <div class="interest"><span class="k">Multilingual NLP</span><h3>Low-resource languages</h3><p>Cross-lingual transfer and zero-shot performance for under-represented languages such as Urdu and Bangla.</p></div>
+      <div class="interest"><span class="k">Methodology</span><h3>Reproducibility &amp; evaluation</h3><p>Rigorous benchmarking, significance testing, and honest comparisons between classical, ensemble and transformer models.</p></div>
+      <div class="interest"><span class="k">LLMs</span><h3>LLM fine-tuning &amp; reasoning</h3><p>Fine-tuning language models with methods like LoRA, and deciding when a model should reason step by step or answer directly.</p></div>
+      <div class="interest"><span class="k">Health AI</span><h3>Medical image analysis</h3><p>CNN and Vision Transformer trade-offs for endoscopy and chest X-ray classification.</p></div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="s" id="research">
+    <div class="s-head"><span class="sec">§ Research</span><h2>Publications &amp; research experience</h2></div>
+
+    <div class="row">
+      <div class="margin">Journal<br>PLOS ONE</div>
+      <div class="body">
+        <h3>A Comparative Evaluation of Classical Machine Learning, Ensemble Methods, and Transformer Architectures for Text Classification</h3>
+        <p class="org"><strong>Aqsa Ashfaq Abbasi</strong> (first author) et al.</p>
+        <span class="chip review">Under review</span> <span class="chip first">First author</span>
+        <p style="margin-top:.6rem">Benchmarks 8 classical, 5 ensemble and 6 transformer models across five text-classification datasets.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">Journal<br>Springer Nature · BMC</div>
+      <div class="body">
+        <h3>Architecture Matters by Context: A Comprehensive CNN–Vision Transformer Benchmark for Gastrointestinal Endoscopy Disease Classification</h3>
+        <p class="org">Second author</p>
+        <span class="chip sub">Submitted</span>
+        <p style="margin-top:.6rem">Compares 5 CNN and 5 Vision Transformer models on five gastrointestinal endoscopy datasets.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">2026 – present<br>Remote</div>
+      <div class="body">
+        <h3>Research Student</h3>
+        <p class="org">Center of AI, Prince Mohammad Bin Fahd University, KSA · supervised by Dr. Muhammad Attique Khan</p>
+        <ul>
+          <li>Research in natural language processing and medical image analysis.</li>
+          <li>Designed and ran both benchmark studies above, from data preparation to statistical comparison and manuscript writing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="s" id="projects">
+    <div class="s-head"><span class="sec">§ Projects</span><h2>Reproductions &amp; builds</h2></div>
+
+    <div class="row">
+      <div class="margin">EMNLP 2025<br>reproduction</div>
+      <div class="body">
+        <h3>Inceptive Transformers</h3>
+        <p style="margin-top:.4rem">Rebuilt the paper's model in PyTorch: a small add-on layer that reads text at several window sizes on top of a pretrained transformer. Tested it on five datasets with 307 training runs and checked the results with statistical tests. Found a padding bug in one layer, tested a fix, and built a Gradio demo that compares the original and the new model.</p>
+        <span class="result"><span class="v">307</span> training runs · 5 datasets</span>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">Gradio</span><span class="tag">Statistics</span></div>
+        <div class="links"><a href="https://github.com/Aqsaabbasi2690/Inception-transformer" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">EMNLP 2025<br>reproduction</div>
+      <div class="body">
+        <h3>M-ABSA: Multilingual Aspect-Based Sentiment Analysis</h3>
+        <p style="margin-top:.4rem">Re-ran the paper's mT5-base model in 21 languages and got results close to the paper (English F1 65.61% vs. 66.34% reported). Then tried four ideas to improve it. Training on many languages together, with a rule that makes the model copy words from the input, raised the average F1 on 17 languages it had never seen.</p>
+        <span class="result">Zero-shot F1 <span class="v">37.55 → 49.78</span></span>
+        <div class="tags"><span class="tag">mT5</span><span class="tag">Multilingual</span><span class="tag">Constrained decoding</span></div>
+        <div class="links"><a href="https://github.com/Aqsaabbasi2690/m-absa-improved" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">LLM reasoning<br>reproduction</div>
+      <div class="body">
+        <h3>AdaptThink: Adaptive Reasoning in LLMs</h3>
+        <p style="margin-top:.4rem">Tested the AdaptThink-1.5B model on three math benchmarks (GSM8K, MATH500, AIME24) using one 20 GB GPU, and matched the paper's results within about one point. Added a backup step that lets the model switch to reasoning when needed, without making answers longer. Also ran LoRA fine-tuning experiments.</p>
+        <span class="result">GSM8K <span class="v">+1.0</span> accuracy at unchanged length</span>
+        <div class="tags"><span class="tag">LLMs</span><span class="tag">LoRA</span><span class="tag">Math reasoning</span></div>
+        <div class="links"><a href="https://github.com/Aqsaabbasi2690/AdaptThiking" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">Computer vision</div>
+      <div class="body">
+        <h3>CNN-Based Chest X-ray Classification</h3>
+        <p style="margin-top:.4rem">Built and trained a CNN with TensorFlow/Keras and OpenCV that sorts chest X-rays into two classes, and measured it with accuracy and AUC.</p>
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">OpenCV</span></div>
+        <div class="links"><a href="https://github.com/Aqsaabbasi2690/CNN-Chest-X-ray-Project" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="margin">Applied ML</div>
+      <div class="body">
+        <h3>Customer Churn Prediction</h3>
+        <p style="margin-top:.4rem">Built a scikit-learn model that predicts which customers will leave, measured it with precision, recall, F1 and ROC-AUC, and explained what the results mean for the business.</p>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">pandas</span></div>
+        <div class="links"><a href="https://github.com/Aqsaabbasi2690/-Customer-Churn-Prediction" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section class="s" id="teaching">
+    <div class="s-head"><span class="sec">§ Teaching</span><h2>Teaching, mentoring &amp; service</h2></div>
+
+    <div class="row"><div class="margin">2026<br>Remote</div><div class="body">
+      <h3>Section Leader</h3><p class="org">Code in Place, Stanford University</p>
+      <ul><li>Selected from a competitive global pool of about 2,000 applicants to teach Stanford's Code in Place Python course.</li>
+      <li>Led weekly sections for international beginners and helped students debug code and learn programming fundamentals.</li></ul>
+      <div class="links"><a href="https://digitalcredential.stanford.edu/check/1F9C1C6CBEDB6AD2F389794EEBB570DE0F44A87F2A9D64D57770770DD107EF7DbTdNWCt1NmNPV1JsN3U3SUVKQVRkNEMxbnk1RFZ1QXhVY0sxZGtOQXRFdEhld0Ur" target="_blank" rel="noopener">Stanford credential ↗</a></div>
+    </div></div>
+
+    <div class="row"><div class="margin">11/2026<br>Lahore</div><div class="body">
+      <h3>Galactic Local Mentor</h3><p class="org">NASA Space Apps Challenge 2026</p>
+      <ul><li>Mentored participating teams during the 2026 challenge.</li></ul>
+      <div class="links"><a href="https://drive.google.com/file/d/1UtMh-wHOl4Y3Yx04eE2x9p8rYMKaXIHt/view?usp=sharing" target="_blank" rel="noopener">Certificate ↗</a></div>
+    </div></div>
+
+    <div class="row"><div class="margin">02/2026<br>Remote</div><div class="body">
+      <h3>Hackathon Mentor &amp; Judge</h3><p class="org">WPBrigade &amp; iCodeGuru · DEVLAUNCH Hackathon 2026</p>
+      <ul><li>Evaluated participant projects and guided teams.</li></ul>
+      <div class="links"><a href="https://drive.google.com/file/d/1bSaoQy2asaRN8Lw7Q5_7XdNhsvGsRgYT/view?usp=sharing" target="_blank" rel="noopener">Judge certificate ↗</a><a href="https://drive.google.com/file/d/1EefCsryDELzI51J_BhPJJOTg-xe6UxnR/view?usp=sharing" target="_blank" rel="noopener">Mentor certificate ↗</a></div>
+    </div></div>
+
+    <div class="row"><div class="margin">10 – 11/2025<br>Remote</div><div class="body">
+      <h3>Python Instructor (volunteer)</h3><p class="org">iCodeGuru</p>
+      <ul><li>Delivered a 22-session Python bootcamp for beginners from non-technical backgrounds, covering core programming and AI foundations.</li></ul>
+      <div class="links"><a href="https://github.com/Aqsaabbasi2690/Volunteer-Work-Recordings" target="_blank" rel="noopener">Recordings ↗</a></div>
+    </div></div>
+
+    <div class="row"><div class="margin">09 – 10/2025<br>Remote</div><div class="body">
+      <h3>IELTS Instructor (volunteer)</h3><p class="org">iCodeGuru</p>
+      <ul><li>Delivered 4 IELTS preparation sessions on academic writing and speaking.</li></ul>
+      <div class="links"><a href="https://github.com/Aqsaabbasi2690/Volunteer-Work-Recordings" target="_blank" rel="noopener">Recordings ↗</a></div>
+    </div></div>
+
+    <div class="row"><div class="margin">06 – 07/2025<br>Remote</div><div class="body">
+      <h3>AI Mentor &amp; Hackathon Judge</h3><p class="org">Pak Angels</p>
+      <ul><li>Evaluated generative AI solutions on architecture, feasibility and technical depth, and guided teams on model evaluation.</li></ul>
+      <div class="links"><a href="https://quiz.ideagist.com/ideagist-certificate/?cert_hash=5dac67e49ac99334" target="_blank" rel="noopener">Certificate ↗</a></div>
+    </div></div>
+
+    <div class="row"><div class="margin">05 – 06/2025<br>Lahore</div><div class="body">
+      <h3>Frontend Developer Intern</h3><p class="org">Solutyics</p>
+      <ul><li>Completed a two-month internship in front-end web development.</li></ul>
+    </div></div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="s" id="awards">
+    <div class="s-head"><span class="sec">§ Awards</span><h2>Competitions &amp; recognition</h2></div>
+    <div class="row"><div class="margin">04/2026</div><div class="body">
+      <h3>Harvard CS50 Puzzle Day 2026</h3><p style="margin-top:.3rem">Solved all 10 of 10 puzzles.</p>
+      <div class="links"><a href="https://cs50.harvard.edu/certificates/e9ada865-2540-442e-8c45-8a8181d6fdf3" target="_blank" rel="noopener">Certificate ↗</a></div>
+    </div></div>
+    <div class="row"><div class="margin">10/2025</div><div class="body">
+      <h3>NASA Space Apps Challenge 2025</h3><p style="margin-top:.3rem">Built BIODAS Explorer, an AI-based data visualization tool using NASA datasets.</p>
+      <div class="links"><a href="https://drive.google.com/file/d/1cbnjqffWH0WpKm9dJL1MP799omHAMkgC/view?usp=sharing" target="_blank" rel="noopener">Certificate ↗</a></div>
+    </div></div>
+  </section>
+
+  <!-- FIT -->
+  <section class="s" id="fit">
+    <div class="s-head"><span class="sec">§ Fit</span><h2>What I bring to a graduate program</h2></div>
+    <div class="fit">
+      <div><h3>Research independence</h3><p>Two journal submissions and three full paper reproductions completed largely on my own initiative, with limited compute.</p></div>
+      <div><h3>Teaching &amp; leadership</h3><p>Stanford section leader, NASA Space Apps mentor, hackathon judge, and volunteer instructor for more than 25 sessions.</p></div>
+      <div><h3>An interdisciplinary lens</h3><p>Training in linguistics and literature that shapes how I frame language tasks, read errors and write about results.</p></div>
+      <div><h3>Community impact</h3><p>Free courses for learners from non-technical backgrounds, with recordings shared publicly so others can learn too.</p></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + SKILLS -->
+  <section class="s" id="education">
+    <div class="s-head"><span class="sec">§ Education</span><h2>Education &amp; self-directed study</h2></div>
+    <div class="row"><div class="margin">10/2020 – 10/2024<br>Lahore</div><div class="body">
+      <h3>BS English (4 years)</h3><p class="org">University of the Punjab</p>
+      <ul><li>Relevant coursework: Introduction to Linguistics I–IV (incl. Phonetics &amp; English Phonology, Structure of English), Sociolinguistics, Research Methodology, Research Project.</li><li>Moved into artificial intelligence by studying machine learning, deep learning and NLP on my own, then joined supervised research at the Center of AI, Prince Mohammad Bin Fahd University.</li></ul>
+    </div></div>
+    <div class="row"><div class="margin">Self-directed<br>coursework</div><div class="body">
+      <div class="links" style="margin-top:0;font-size:.85rem;gap:.5rem 1.1rem">
+        <a href="https://github.com/Aqsaabbasi2690/Python" target="_blank" rel="noopener">Python</a>
+        <a href="https://github.com/Aqsaabbasi2690/Numpy-code" target="_blank" rel="noopener">NumPy</a>
+        <a href="https://github.com/Aqsaabbasi2690/Pandas" target="_blank" rel="noopener">Pandas</a>
+        <a href="https://github.com/Aqsaabbasi2690/Probability-Statistics" target="_blank" rel="noopener">Probability &amp; Statistics</a>
+        <a href="https://github.com/Aqsaabbasi2690/Numerical-Computing" target="_blank" rel="noopener">Numerical Computing</a>
+        <a href="https://github.com/Aqsaabbasi2690/100-Days-of-ML" target="_blank" rel="noopener">Machine Learning</a>
+        <a href="https://github.com/Aqsaabbasi2690/Deep-Learning" target="_blank" rel="noopener">Deep Learning</a>
+        <a href="https://github.com/Aqsaabbasi2690/Neural-Networks-Practice" target="_blank" rel="noopener">Neural Networks from Scratch</a>
+        <span style="color:var(--muted)">NLP (in progress)</span>
+      </div>
+    </div></div>
+
+    <div class="skills" style="margin-top:3rem">
+      <div class="grp"><span class="lbl">Frameworks</span><div class="items"><span>Python</span><span>PyTorch</span><span>Hugging Face Transformers</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>NumPy</span><span>pandas</span></div></div>
+      <div class="grp"><span class="lbl">Tools</span><div class="items"><span>Git &amp; GitHub</span><span>LaTeX</span><span>Google Colab</span><span>Jupyter</span><span>Gradio</span><span>EndNote</span><span>Edraw</span></div></div>
+      <div class="grp"><span class="lbl">Domains</span><div class="items"><span>Natural Language Processing</span><span>LLM Fine-Tuning</span><span>Computational Linguistics</span><span>Deep Learning</span><span>Computer Vision</span><span>Machine Learning</span></div></div>
+      <div class="grp"><span class="lbl">Languages</span><div class="items"><span>English · proficient (IELTS 6.5)</span><span>Urdu · native</span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Open to graduate research positions and scholarship interviews.</h2>
+    <p>I'm applying to funded MS and PhD programs in NLP and computational linguistics in the USA and abroad. References are available on request.</p>
+    <div class="email-row">
+      <span class="email" id="email">aqsaabbasi2690@gmail.com</span>
+      <button class="btn" id="copyBtn" type="button">Copy email</button>
+      <span id="copyMsg" role="status" aria-live="polite"></span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="assets/Aqsa-Abbasi-CV.pdf" target="_blank" rel="noopener">View CV (PDF) ↗</a>
+      <a class="btn" href="https://github.com/Aqsaabbasi2690" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/aqsa-abbasi-441444372/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <footer><span>Aqsa Ashfaq Abbasi · Lahore, Pakistan</span><span>Updated December 2026</span></footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+  var cb=document.getElementById('copyBtn'), msg=document.getElementById('copyMsg'), em=document.getElementById('email');
+  cb.addEventListener('click',function(){
+    var t=em.textContent.trim();
+    function fallback(){var r=document.createRange();r.selectNodeContents(em);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);msg.textContent='Selected. Press Ctrl+C to copy.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied';},fallback);}else fallback();
+  });
+})();
+</script>
+</body>
+</html>
